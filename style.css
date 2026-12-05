@@ -1193,3 +1193,22 @@ footer {
     transition: none;
   }
 }
+
+/* Eliminar el recuadro de enfoque del título */
+#titulo:focus,
+#titulo:focus-visible {
+  outline: none;
+}
+/* Eliminar contornos de los botones de invitación */
+#abrir,
+.hero a.button {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Eliminar contorno al recibir el foco mediante clic */
+#abrir:focus:not(:focus-visible),
+.hero a.button:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}

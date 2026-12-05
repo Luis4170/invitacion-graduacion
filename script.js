@@ -245,7 +245,6 @@ abrir.addEventListener("click", () => {
 
 }, { once: true });
 
-abrir.focus();
 
 // ======================================
 // FECHA Y CUENTA REGRESIVA
