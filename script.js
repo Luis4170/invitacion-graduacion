@@ -1,5 +1,5 @@
 const invitacion = {
-  nombre: "Abrahm Telis",
+  nombre: "Abraham Telis",
 
   fechaISO: "2026-12-17T19:00:00-06:00",
 
