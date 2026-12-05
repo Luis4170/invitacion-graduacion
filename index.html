@@ -292,11 +292,120 @@
 
         <p>Tu presencia hará aún más especial este momento.</p>
 
-        <a id="confirmar" class="button rsvp-button"
-           href="#" target="_blank"
-           rel="noopener noreferrer" hidden>
-          CONFIRMAR ASISTENCIA
-        </a>
+        <form id="formulario-rsvp" class="rsvp-form">
+
+  <!-- Nombre completo -->
+  <div class="form-group">
+    <label for="rsvp-nombre">Nombre completo</label>
+
+    <input
+      type="text"
+      id="rsvp-nombre"
+      name="nombre"
+      placeholder="Escribe tu nombre completo"
+      autocomplete="name"
+      minlength="3"
+      maxlength="120"
+      required>
+  </div>
+
+  <!-- Confirmación de asistencia -->
+  <fieldset class="form-group asistencia-group">
+
+    <legend>¿Podrás acompañarnos?</legend>
+
+    <label class="radio-option">
+      <input
+        type="radio"
+        name="asistencia"
+        value="si"
+        required>
+      <span>Sí, asistiré</span>
+    </label>
+
+    <label class="radio-option">
+      <input
+        type="radio"
+        name="asistencia"
+        value="no"
+        required>
+      <span>No podré asistir</span>
+    </label>
+
+  </fieldset>
+
+  <!-- Cantidad de asistentes -->
+  <div class="form-group" id="grupo-cantidad">
+
+    <label for="rsvp-cantidad">
+      Número de asistentes, incluyéndote
+    </label>
+
+    <select id="rsvp-cantidad" name="cantidad" required>
+      <option value="1">1 persona</option>
+      <option value="2">2 personas</option>
+      <option value="3">3 personas</option>
+      <option value="4">4 personas</option>
+      <option value="5">5 personas</option>
+    </select>
+
+  </div>
+
+  <!-- Mensaje para el graduando -->
+  <div class="form-group">
+
+    <label for="rsvp-mensaje">
+      Mensaje para el graduando (opcional)
+    </label>
+
+    <textarea
+      id="rsvp-mensaje"
+      name="mensaje"
+      rows="4"
+      maxlength="500"
+      placeholder="Escribe tus felicitaciones..."></textarea>
+
+  </div>
+
+  <!-- Aviso de privacidad -->
+  <p class="rsvp-privacy">
+    Tus datos serán utilizados únicamente para organizar
+    la celebración y gestionar tu asistencia.
+  </p>
+
+  <!-- Botón de envío -->
+  <button
+    id="enviar-rsvp"
+    class="button rsvp-button"
+    type="submit"
+    disabled>
+    ENVIAR CONFIRMACIÓN
+  </button>
+
+  <!-- Estado del envío -->
+  <p id="rsvp-estado"
+     class="rsvp-status"
+     role="status"
+     aria-live="polite"
+     hidden>
+  </p>
+
+</form>
+
+<!-- Confirmación exitosa -->
+<div id="rsvp-exito" class="rsvp-success" hidden>
+
+  <span class="success-icon" aria-hidden="true">✓</span>
+
+  <h3>¡Gracias por responder!</h3>
+
+  <p id="rsvp-exito-mensaje">
+    Tu respuesta ha sido registrada correctamente.
+  </p>
+
+  <span class="success-ornament">✦</span>
+
+</div>
 
       </div>
     </section>

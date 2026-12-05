@@ -344,23 +344,233 @@ if (/^https:\/\/[^\s]+$/i.test(invitacion.mapsURL)) {
 }
 
 // ======================================
-// CONFIRMACIÓN POR WHATSAPP
+// PASO 12: CONFIRMACIÓN CON GOOGLE SHEETS
 // ======================================
 
-if (/^\d{8,15}$/.test(invitacion.whatsapp)) {
+const API_CONFIRMACIONES =
+  "https://script.google.com/macros/s/AKfycbwnf1ow2jfMl-9SVrWDvXq4FhLX0BWEYn1KLhvzefM3A1yTEAYcO1ykM3BY1u0X-irt/exec";
 
-  const mensaje =
-    "Hola, confirmo mi asistencia a la graduación de " +
-    invitacion.nombre +
-    " el 17 de diciembre de 2026 a las 7:00 p. m.";
+const formularioRSVP = document.querySelector(".rsvp-form");
 
-  $("confirmar").href =
-    "https://wa.me/" +
-    invitacion.whatsapp +
-    "?text=" +
-    encodeURIComponent(mensaje);
+if (formularioRSVP) {
 
-  $("confirmar").hidden = false;
+  const campoNombre =
+    formularioRSVP.querySelector('[name="nombre"]');
+
+  const campoCantidad =
+    formularioRSVP.querySelector('[name="cantidad"]');
+
+  const campoMensaje =
+    formularioRSVP.querySelector('[name="mensaje"]');
+
+  const opcionesAsistencia =
+    formularioRSVP.querySelectorAll('[name="asistencia"]');
+
+  const botonEnviar =
+    formularioRSVP.querySelector('[type="submit"]');
+
+  const estadoRSVP =
+    document.querySelector(".rsvp-status");
+
+  const confirmacionExitosa =
+    document.querySelector(".rsvp-success");
+
+  let enviando = false;
+  // Habilitar el botón de confirmación
+  botonEnviar.disabled = false;
+
+  // Mostrar mensajes al invitado
+
+  function mostrarEstado(mensaje, error = false) {
+
+    estadoRSVP.textContent = mensaje;
+
+    estadoRSVP.classList.toggle("error", error);
+
+    estadoRSVP.hidden = false;
+  }
+
+  // Actualizar cantidad según asistencia
+
+  function actualizarCantidad() {
+
+    const seleccion = formularioRSVP.querySelector(
+      '[name="asistencia"]:checked'
+    );
+
+    const asistira = seleccion?.value === "si";
+
+    campoCantidad.disabled = !asistira;
+
+    campoCantidad.required = asistira;
+
+    const grupo = campoCantidad.closest(".form-group");
+
+    if (grupo) {
+      grupo.hidden = !asistira;
+    }
+  }
+
+  opcionesAsistencia.forEach((opcion) => {
+
+    opcion.addEventListener(
+      "change",
+      actualizarCantidad
+    );
+
+  });
+
+  actualizarCantidad();
+
+  // Enviar confirmación al backend
+
+  formularioRSVP.addEventListener("submit", async (evento) => {
+
+    evento.preventDefault();
+
+    if (enviando) return;
+
+    const nombre = campoNombre.value.trim();
+
+    const seleccion = formularioRSVP.querySelector(
+      '[name="asistencia"]:checked'
+    );
+
+    const asistencia = seleccion?.value;
+
+    const cantidad = asistencia === "si"
+      ? Number(campoCantidad.value)
+      : 0;
+
+    const mensaje = campoMensaje.value.trim();
+
+    // Validaciones
+
+    if (nombre.length < 3 || nombre.length > 120) {
+
+      mostrarEstado(
+        "Ingresa un nombre completo válido.",
+        true
+      );
+
+      return;
+    }
+
+    if (!["si", "no"].includes(asistencia)) {
+
+      mostrarEstado(
+        "Selecciona una opción de asistencia.",
+        true
+      );
+
+      return;
+    }
+
+    if (
+      asistencia === "si" &&
+      (!Number.isInteger(cantidad) || cantidad < 1)
+    ) {
+
+      mostrarEstado(
+        "Selecciona una cantidad válida de asistentes.",
+        true
+      );
+
+      return;
+    }
+
+    if (mensaje.length > 500) {
+
+      mostrarEstado(
+        "El mensaje no puede superar los 500 caracteres.",
+        true
+      );
+
+      return;
+    }
+
+    enviando = true;
+
+    botonEnviar.disabled = true;
+
+    const textoOriginal = botonEnviar.textContent;
+
+    botonEnviar.textContent = "ENVIANDO...";
+
+    mostrarEstado("Registrando tu confirmación...");
+
+    try {
+
+      const datos = new URLSearchParams({
+        nombre: nombre,
+        asistencia: asistencia,
+        cantidad: String(cantidad),
+        mensaje: mensaje
+      });
+
+      const respuesta = await fetch(API_CONFIRMACIONES, {
+        method: "POST",
+        body: datos,
+        redirect: "follow"
+      });
+
+      if (!respuesta.ok) {
+        throw new Error("Error de comunicación");
+      }
+
+      const resultado = await respuesta.json();
+
+      if (!resultado.ok) {
+
+        mostrarEstado(
+          resultado.mensaje ||
+          "No se pudo registrar la confirmación.",
+          true
+        );
+
+        return;
+      }
+
+      // Confirmación registrada correctamente
+
+      formularioRSVP.reset();
+
+      formularioRSVP.hidden = true;
+
+      estadoRSVP.hidden = true;
+
+      confirmacionExitosa.hidden = false;
+
+      if (asistencia === "si") {
+        lanzarCelebracion();
+      }
+
+      confirmacionExitosa.scrollIntoView({
+        behavior: reducirMovimiento ? "auto" : "smooth",
+        block: "center"
+      });
+
+    } catch (error) {
+
+      console.error("Error de confirmación:", error);
+
+      mostrarEstado(
+        "No pudimos verificar el registro. Es posible que se haya guardado. Consulta al organizador antes de volver a enviarlo.",
+        true
+      );
+
+    } finally {
+
+      enviando = false;
+
+      botonEnviar.disabled = false;
+
+      botonEnviar.textContent = textoOriginal;
+
+    }
+
+  });
+
 }
 
 // ======================================
