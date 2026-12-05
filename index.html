@@ -89,12 +89,51 @@
       <h2 id="nombre" class="gold-glow">Abrahm Telis</h2>
 
       <figure class="portrait reveal-photo">
-        <img src="assets/foto-graduacion.jpeg"
-             alt="Fotografía de Abrahm Telis"
-             loading="lazy">
-        <figcaption>Un logro para recordar</figcaption>
-      </figure>
 
+        <div class="photo-carousel" id="carrusel">
+
+          <img src="assets/foto-graduacion.jpeg"
+              class="carousel-photo active"
+              alt="Fotografía de graduación 1">
+
+          <img src="assets/joel%202.jpeg"
+              class="carousel-photo"
+              alt="Fotografía de graduación 2">
+
+          <img src="assets/joel%203.jpeg"
+              class="carousel-photo"
+              alt="Fotografía de graduación 3">
+
+          <button class="carousel-arrow prev"
+                  id="foto-anterior"
+                  type="button"
+                  aria-label="Fotografía anterior">
+            &#10094;
+          </button>
+
+          <button class="carousel-arrow next"
+                  id="foto-siguiente"
+                  type="button"
+                  aria-label="Fotografía siguiente">
+            &#10095;
+          </button>
+
+          <div class="carousel-dots">
+            <button type="button" class="carousel-dot active"
+                    data-index="0" aria-label="Fotografía 1"></button>
+
+            <button type="button" class="carousel-dot"
+                    data-index="1" aria-label="Fotografía 2"></button>
+
+            <button type="button" class="carousel-dot"
+                    data-index="2" aria-label="Fotografía 3"></button>
+          </div>
+
+        </div>
+
+        <figcaption>Un logro para recordar</figcaption>
+
+      </figure>
       <p class="message reveal">
         Cada esfuerzo, cada desvelo y cada sueño me han traído hasta aquí.
         Será un honor compartir este momento contigo.

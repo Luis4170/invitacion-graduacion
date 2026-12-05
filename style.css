@@ -788,3 +788,119 @@ footer {
     display: none;
   }
 }
+
+/* ======================================
+   PASO 11: CARRUSEL DE FOTOGRAFÍAS
+====================================== */
+
+.photo-carousel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  background: #101010;
+  box-shadow: 0 0 25px #d5b77520;
+}
+
+.photo-carousel .carousel-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: none;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 1.4s ease-in-out,
+    transform 5s ease-out;
+}
+
+.photo-carousel .carousel-photo.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Flechas de navegación */
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+
+  width: 36px;
+  height: 36px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #d5b77580;
+  border-radius: 50%;
+
+  background: #10101099;
+  color: var(--gold);
+
+  font-size: 15px;
+  cursor: pointer;
+
+  transition: background .3s ease;
+}
+
+.carousel-arrow:hover {
+  background: #101010;
+}
+
+.carousel-arrow.prev {
+  left: 12px;
+}
+
+.carousel-arrow.next {
+  right: 12px;
+}
+
+/* Indicadores inferiores */
+
+.carousel-dots {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: #10101080;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+
+  background: transparent;
+  cursor: pointer;
+
+  transition: background .3s, transform .3s;
+}
+
+.carousel-dot.active {
+  background: var(--gold);
+  transform: scale(1.2);
+  box-shadow: 0 0 8px #d5b77580;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-carousel .carousel-photo {
+    transition: none;
+    transform: none;
+  }
+}

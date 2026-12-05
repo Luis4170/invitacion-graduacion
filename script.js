@@ -454,3 +454,133 @@ function iniciarAnimacionesScroll() {
     observer.observe(elemento);
   });
 }
+
+// ======================================
+// PASO 11: CARRUSEL DE FOTOGRAFÍAS
+// ======================================
+
+const fotosCarrusel = document.querySelectorAll(
+  ".carousel-photo"
+);
+
+const puntosCarrusel = document.querySelectorAll(
+  ".carousel-dot"
+);
+
+let fotoActual = 0;
+let intervaloCarrusel = null;
+
+function mostrarFoto(indice) {
+
+  fotoActual =
+    (indice + fotosCarrusel.length) %
+    fotosCarrusel.length;
+
+  fotosCarrusel.forEach((foto, i) => {
+
+    foto.classList.toggle(
+      "active",
+      i === fotoActual
+    );
+
+    foto.setAttribute(
+      "aria-hidden",
+      String(i !== fotoActual)
+    );
+
+  });
+
+  puntosCarrusel.forEach((punto, i) => {
+
+    punto.classList.toggle(
+      "active",
+      i === fotoActual
+    );
+
+    punto.setAttribute(
+      "aria-pressed",
+      String(i === fotoActual)
+    );
+
+  });
+}
+
+function siguienteFoto() {
+  mostrarFoto(fotoActual + 1);
+}
+
+function anteriorFoto() {
+  mostrarFoto(fotoActual - 1);
+}
+
+function iniciarCarrusel() {
+
+  clearInterval(intervaloCarrusel);
+
+  if (reducirMovimiento) return;
+
+  intervaloCarrusel = setInterval(
+    siguienteFoto,
+    4000
+  );
+}
+
+// Flecha siguiente
+
+$("foto-siguiente").addEventListener("click", () => {
+
+  siguienteFoto();
+  iniciarCarrusel();
+
+});
+
+// Flecha anterior
+
+$("foto-anterior").addEventListener("click", () => {
+
+  anteriorFoto();
+  iniciarCarrusel();
+
+});
+
+// Indicadores inferiores
+
+puntosCarrusel.forEach((punto) => {
+
+  punto.addEventListener("click", () => {
+
+    mostrarFoto(Number(punto.dataset.index));
+
+    iniciarCarrusel();
+
+  });
+
+});
+
+// Inicializar primera fotografía
+
+mostrarFoto(0);
+
+// Iniciar carrusel al abrir la invitación
+
+$("abrir").addEventListener("click", () => {
+
+  iniciarCarrusel();
+
+}, { once: true });
+
+// Pausar cuando la página no esté visible
+
+document.addEventListener("visibilitychange", () => {
+
+  if (document.hidden) {
+
+    clearInterval(intervaloCarrusel);
+
+  } else if ($("bienvenida").hidden) {
+
+    iniciarCarrusel();
+
+  }
+
+});
