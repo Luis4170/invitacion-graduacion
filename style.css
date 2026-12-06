@@ -1225,3 +1225,12 @@ footer {
   max-width: 650px;
   margin: 0 auto 35px;
 }
+
+/* Centrar frase de la sección de detalles */
+.details .message {
+    max-width: 450px;
+    width: 100%;
+    margin: 0 auto 35px;
+    text-align: center;
+    line-height: 1.8;
+}
